@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es"><head><meta name="robots" content="noindex,nofollow"><script>{const f=()=>/^#clave=/.test(location.hash)&&history.replaceState(null,"",location.pathname);f();addEventListener("hashchange",f)}window.PDFS={};window.COPIA=true</script><style>.pdf{display:none!important}</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Nuestra familia</title><link rel="icon" href="data:,"><meta http-equiv="Cache-Control" content="no-cache"><script>document.write('<link rel="stylesheet" href="estilo.css?t=' + Date.now() + '"><link rel="stylesheet" href="papel.css?t=' + Date.now() + '">')</script></head><body>
+<header><button class="pill marca" id="marca">Nuestra familia</button>
+<div class="pill sub" id="sub" hidden></div>
+<span class="der"><button class="pill" id="abrir">Buscar <kbd>⌘K</kbd></button></span></header>
+<main id="vista" tabindex="-1"></main>
+<section id="epoca" aria-live="polite" hidden></section>
+<div id="pie"><nav class="pill" id="nav" aria-label="Secciones"></nav>
+<div class="pill" id="regla" role="group" aria-label="Regla del tiempo" hidden></div>
+<div class="pill zoom" id="zoom" hidden><button data-z="-1" aria-label="Alejar">−</button><button data-z="0" id="pct" aria-label="Ver entero">100%</button><button data-z="1" aria-label="Acercar">+</button></div></div>
+<aside id="panel" aria-label="Ficha" hidden></aside><div id="globo" hidden></div>
+<dialog id="buscar" aria-label="Buscar"></dialog>
+<dialog id="visor" aria-label="Documento"></dialog>
+<dialog id="lupa" aria-label="Imagen ampliada"></dialog>
+<script>/* siempre la última versión, sin la copia guardada del navegador */(e=>{e.src="vivo.js?t="+Date.now();document.head.append(e)})(document.createElement("script"))</script><script>{const v="1798132102648",mira=async()=>{try{const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const n=(await r.text()).trim();if(/^\d+$/.test(n)&&+n>+v&&sessionStorage.getItem("familia.version")!==n){sessionStorage.setItem("familia.version",n);location.replace(location.pathname+"?v="+n+location.hash)}}catch{}};mira();setInterval(mira,60000);document.addEventListener("visibilitychange",()=>document.hidden||mira())}</script></body></html>

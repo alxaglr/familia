@@ -1,0 +1,41 @@
+/* Exportar a PDF: el botón y las páginas. Las páginas solo se aplican en el modo papel (html.papel), ver papel.js */
+.der{display:flex;gap:8px}.der .pdf{height:42px;padding:0 18px}.pdf[aria-busy=true]{opacity:.55;cursor:progress}
+#panel .pdf{position:sticky;top:0;float:right;z-index:2;height:36px;padding:0 15px;margin-right:8px;border-radius:99px;background:var(--gris);font-size:14px}#panel .pdf:hover{background:#dcded2}#panel .cabeza{margin-top:26px}
+#aviso-pdf{position:fixed;z-index:20;top:74px;left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;border-radius:99px;padding:10px 20px;box-shadow:0 4px 24px #0005;max-width:calc(100vw - 32px)}#aviso-pdf.mal{background:#8a3a16;border-radius:18px}
+@media(max-width:819px),(max-height:500px) and (max-width:1100px){.pdf span{display:none}.der{gap:6px}}
+
+/* ---------- Modo papel ---------- */
+html.papel,.papel body{height:auto;overflow:visible;background:var(--fondo)}
+.papel *{-webkit-print-color-adjust:exact;print-color-adjust:exact;transition:none!important}
+.papel body>*:not(main){display:none!important}.papel body:before,.papel body:after{display:none!important;content:none!important}
+.papel main{position:static;overflow:visible!important;padding:0!important;height:auto;background:none!important}
+.papel .enlace{text-decoration:none;text-align:left}.papel button{cursor:auto}
+
+/* una sola hoja: A3 apaisado */
+.p-una main{width:1587px;height:1122px;overflow:hidden!important}
+.hoja-una{width:1587px;height:1122px;padding:26px 34px 24px;display:flex;flex-direction:column;overflow:hidden;background:var(--fondo)}
+.cab-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;gap:4px 20px;padding-bottom:10px}.cab-h .marca{font-size:19px}.cab-h h1{font-size:31px;text-align:center}.cab-h .f{text-align:right;font-size:13px;color:var(--suave)}
+.campo-h{position:relative;flex:1;min-height:0}.papel svg.lienzo{cursor:auto}.campo-h>.lienzo.mapa{border-radius:18px}
+.resumen-h{position:absolute;left:0;top:4px;width:245px;font-size:13px;color:#474b40}.resumen-h p{margin-bottom:7px}.resumen-h .grande{font:20px/1.2 var(--serif);color:var(--tinta)}.resumen-h .grande b{font-size:44px;font-weight:400;display:block;line-height:1;font-variant-numeric:lining-nums}.resumen-h .anio{font:52px/1 var(--serif);color:var(--tinta)}.resumen-h .enlace,.resumen-h .ultimas{display:none}.campo-h .mapa~.anio-h{left:16px;top:16px;background:#fdfdfaf2;border-radius:18px;padding:16px}
+.pie-h{position:absolute;left:0;right:0;bottom:0;display:grid;gap:9px}.pie-h .clave{position:static;max-width:none;display:flex;flex-wrap:wrap;gap:4px 17px;justify-content:center;font-size:12.5px}.pie-h .clave span{display:flex;align-items:center}
+.siguen{font-size:12px;line-height:1.4;color:#474b40;columns:3;column-gap:30px}.siguen b{display:block;font:400 16px var(--serif);column-span:all;margin-bottom:3px;color:var(--tinta)}.siguen p{break-inside:avoid;margin-bottom:3px}
+.grupos-h{position:absolute;right:16px;bottom:16px;width:330px;background:#fdfdfaf2;border-radius:18px;padding:14px 18px;font-size:12.5px;line-height:1.4}.grupos-h b{display:block;font:400 17px var(--serif);margin-bottom:5px}.grupos-h i{font-style:normal;font-weight:600}.grupos-h p+p{margin-top:5px}
+.encaja{max-width:none!important;margin:0!important;transform-origin:0 0}.encaja .gt{position:static}.encaja .gen{padding:12px 0;gap:16px;grid-template-columns:138px 1fr}.encaja .gt h2{font-size:21px}.encaja .pers{min-height:0;padding:9px 12px}.encaja .gc{gap:8px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}.encaja .pers,.encaja .gt{break-inside:avoid}.encaja .pers.pis{min-height:0}.encaja .masatras{margin-top:20px;font-size:32px}.encaja{column-fill:auto}.encaja .paso,.encaja .union,.encaja .hasta,.encaja .ape article{break-inside:avoid}.encaja .paso{margin-top:8px}.encaja .union{break-after:avoid}.encaja .barra-l{margin-bottom:26px}.encaja h2{break-after:avoid}.encaja .intro{max-width:none;text-align:left}
+
+/* página continua: la misma maquetación que en pantalla */
+.papel .larga{overflow:hidden;padding:44px 40px 30px;margin:0;background:var(--fondo);display:flow-root}
+.papel .larga :is(.gt,.yo-l,.barra){position:static;max-height:none;overflow:visible}
+.fecha-p{clear:both;margin-top:54px;padding-top:16px;border-top:1px solid var(--linea);color:var(--suave);font-size:13px;text-align:center}
+.tit-p{text-align:center;padding:6px 0 34px}.tit-p h1{font-size:50px}.tit-p p{color:var(--suave);margin-top:8px}
+.p-larga .marco{cursor:auto}.p-larga .estado-b summary b:after,.p-larga .yo-l summary b:after{content:none}
+.p-larga .cabecera-p{display:block;position:static;text-align:center;margin:-44px -40px 56px;padding:64px 60px 54px;background:color-mix(in srgb,var(--c) 42%,#fff)}.cabecera-p .cap{color:var(--o);font:italic 22px var(--serif)}.cabecera-p h1{font-size:66px;line-height:1.04;margin:10px 0 22px}.cabecera-p .ent{font:23px/1.45 var(--serif);color:#474b40;max-width:720px;margin:auto}.cabecera-p .gentes{justify-content:center}.cabecera-p .lamina{margin:44px auto 0;display:flex;flex-direction:column;align-items:center}.cabecera-p .lamina figcaption{text-align:center;max-width:720px}.cabecera-p .marco{margin:0 auto!important}
+.p-larga .ir-relato{background:var(--gris);color:var(--tinta)}.p-larga .ir-relato small{color:var(--suave)}
+.papel .p-ficha #panel.pagina{position:static;height:auto;width:auto;padding:0;margin:0 auto;max-width:860px;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.p-ficha .parte-p{font-size:34px;margin:52px 0 20px;padding-top:26px;border-top:1px solid var(--linea)}
+/* la ficha se lee como un libro: nada por debajo de 15 px */
+.p-ficha #panel :is(p,li,dd,dt,b,.par){font-size:18px;line-height:1.55}.p-ficha #panel :is(small,.nota,.enlace,.quien,em,.credito,.pie,figcaption,.dice,.dice q,.dice p,.pies,.pies *){font-size:15px;line-height:1.5}
+.p-ficha #panel .frase{font-size:28px;line-height:1.35}.p-ficha #panel .relato-f .par{font-size:20px;line-height:1.66}.p-ficha #panel .momento>b,.p-ficha #panel .fila b{font-size:20px;line-height:1.3}.p-ficha #panel h3{font-size:25px}
+.de-doc .yo-l{margin-top:14px}.de-doc .yo-l small{font-size:14px}
+.papel .larga .prueba .marco.tira .hoja{width:100%}.papel .larga .prueba .marco.tira img{width:100%;height:auto}.papel .de-doc .pagina.conimagen{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.de-libro h2{font-size:38px;margin:56px 0 8px}.bio-p{display:grid;grid-template-columns:270px minmax(0,1fr);gap:44px;padding:30px 0;border-top:1px solid var(--linea)}.quien-p h3{font-size:25px;line-height:1.15;margin:12px 0 6px}.quien-p p{font-size:14px;line-height:1.45;color:var(--suave);margin-top:4px}.bio-p .frase{font:24px/1.35 var(--serif);margin-bottom:14px}.bio-p .par{font:19px/1.6 var(--serif)}.bio-p .par+.par{margin-top:.75em}.bio-p .nota{margin-top:14px;font-size:14.5px;line-height:1.5}.viv-p{border-top:1px solid var(--linea);padding-top:26px;font-size:16px}
+.p-ficha #panel .hoja-p>.lamina+.lamina{margin-top:38px}
